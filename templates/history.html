@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGuard | Scan History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>🛡️ WebGuard</h1>
+        <p>Scan History</p>
+        <a href="/" class="history-link">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <section class="scan-section">
+            <h2>Previous Scans</h2>
+
+            {% if history %}
+                {% for scan in history %}
+                    <div class="finding-card">
+                        <h3>{{ scan.website }}</h3>
+                        <p>Scan Date: {{ scan.scan_date }}</p>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No previous scans found.</p>
+            {% endif %}
+
+        </section>
+    </main>
+
+    <footer>
+        <p>WebGuard | Built for ethical security testing</p>
+    </footer>
+
+</body>
+</html>
